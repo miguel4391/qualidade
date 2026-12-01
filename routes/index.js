@@ -299,54 +299,58 @@ function renderFichaDoc(req, res) {
 									console.log(err);
 								}else{
 									let ficha = require("../models/getFichaDoc.js")(user, (err, ficha) => {
-										if(err){
-											console.log(err);
-										}else{
-											let forma = require("../models/getFormaDoc.js")(ficha[0].idfichaDoc, (err, forma) =>{
-												if(err){
-													console.log(err);
-												}else{
-													let pedag = require("../models/getFormPedag.js")(ficha[0].idfichaDoc, (err, pedag) =>{
-														if(err){
-															console.log(err);
-														}else{
-															let invest = require("../models/getInvestigacao")(ficha[0].idfichaDoc, (err, invest) =>{
-																if(err){
-																	console.log(err);
-																}else{
-																	let OrgGest = require("../models/getOrgaosGestao.js")((err, orgGest) =>{
-																		if(err){
-																			console.log(err);
-																		}else{
-																			if(ficha.length === 0){
-																				res.render("docenteInvalido");
+										if(ficha.length > 0){
+											if(err){
+												console.log(err);
+											}else{
+												let forma = require("../models/getFormaDoc.js")(ficha[0].idfichaDoc, (err, forma) =>{
+													if(err){
+														console.log(err);
+													}else{
+														let pedag = require("../models/getFormPedag.js")(ficha[0].idfichaDoc, (err, pedag) =>{
+															if(err){
+																console.log(err);
+															}else{
+																let invest = require("../models/getInvestigacao")(ficha[0].idfichaDoc, (err, invest) =>{
+																	if(err){
+																		console.log(err);
+																	}else{
+																		let OrgGest = require("../models/getOrgaosGestao.js")((err, orgGest) =>{
+																			if(err){
+																				console.log(err);
 																			}else{
-																				try{
-																					let auth = false;
-																					ficha.forEach(f => {
-																						if(f.vinculoIes === "A" && f.ativo === 1){
-																							auth = true;
-																						}
-																					});
-																					if(!auth){
-																						console.log("teste")
-																						res.render("docenteInvalido");
-																					}else{
-																						res.render("fichadocente", {user:user, tipoDocente:tipoDocente, catDocente:catDocente, grauDocente:grauDocente, areaDoc:areaDoc, ficha:ficha, forma:forma, pedag:pedag, invest:invest,orgGest:orgGest})
-																					}
-																				}catch{
+																				if(ficha.length === 0){
 																					res.render("docenteInvalido");
+																				}else{
+																					try{
+																						let auth = false;
+																						ficha.forEach(f => {
+																							if(f.vinculoIes === "A" && f.ativo === 1){
+																								auth = true;
+																							}
+																						});
+																						if(!auth){
+																							console.log("teste")
+																							res.render("docenteInvalido");
+																						}else{
+																							res.render("fichadocente", {user:user, tipoDocente:tipoDocente, catDocente:catDocente, grauDocente:grauDocente, areaDoc:areaDoc, ficha:ficha, forma:forma, pedag:pedag, invest:invest,orgGest:orgGest})
+																						}
+																					}catch{
+																						res.render("docenteInvalido");
+																					}
 																				}
 																			}
-																		}
-																	})
-																	
-																}
-															})
-														}
-													})
-												}
-											})
+																		})
+																		
+																	}
+																})
+															}
+														})
+													}
+												})
+											}
+										}else{
+											res.render("docenteInvalido");
 										}
 									})						
 								}
